@@ -1,0 +1,45 @@
+name: "User Story (FRD Feature)"
+description: "Big 4 standard functional requirement"
+title: "[Story]: "
+labels: ["type: story", "status: backlog"]
+body:
+  - type: markdown
+    attributes:
+      value: "### Functional Requirement & Acceptance Traceability"
+  - type: input
+    id: epic_id
+    attributes:
+      label: "Parent Epic / BRD Reference"
+      placeholder: "e.g., BRD-AI-01 or #1"
+    validations:
+      required: true
+  - type: textarea
+    id: story_statement
+    attributes:
+      label: "User Story Statement"
+      description: "Format: As a <role>, I want <capability>, So that <business value>"
+      placeholder: "As an Underwriter, I want the AI engine to extract table entities from financial PDFs, so that processing time drops by 50%."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: "Acceptance Criteria (Definition of Done)"
+      value: |
+        - [ ] **Given**: PDF uploaded via API
+        - [ ] **When**: Extraction pipeline runs on ECS Fargate
+        - [ ] **Then**: JSON payload returned with confidence score >= 0.85
+        - [ ] Unit tests pass with >80% coverage
+        - [ ] SonarQube quality gate green
+    validations:
+      required: true
+  - type: dropdown
+    id: risk_level
+    attributes:
+      label: "Architectural & Compliance Risk"
+      options:
+        - "Low"
+        - "Medium (PII/Client Data involved)"
+        - "High (Cross-region / Model Accuracy drift)"
+    validations:
+      required: true
